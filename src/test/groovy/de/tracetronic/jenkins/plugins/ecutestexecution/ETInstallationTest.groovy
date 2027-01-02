@@ -11,9 +11,11 @@ class ETInstallationTest extends Specification {
 
         then:
             if (Functions.isWindows()) {
-                exeFileNames == ['ECU-TEST.exe', 'TRACE-CHECK.exe', 'ecu.test.exe', 'trace.check.exe']
+                assert exeFileNames == ['ECU-TEST.exe', 'TRACE-CHECK.exe', 'ecu.test.exe', 'trace.check.exe',
+                                        'ecu.test_runner.exe', 'trace.check_runner.exe']
             } else {
-                exeFileNames == ['ecu-test', 'trace-check', 'ecu.test', 'trace.check']
+                assert exeFileNames == ['ecu-test', 'trace-check', 'ecu.test', 'trace.check',
+                                        'ecu.test_runner', 'trace.check_runner']
             }
     }
 
